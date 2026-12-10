@@ -17,8 +17,12 @@ class ProvinceSeeder extends Seeder
         Province::create([
             'code' => 'NTB', 'name' => 'Nusa Tenggara Barat'
         ]);
-            Province::create([
+        Province::create([
             'code' => 'NTT', 'name' => 'Nusa Tenggara Timur'
         ]);
+        Province::create([
+            'code' => 'MALUT', 'name' => 'Maluku Utara'
+        ]);
+        
     }
 }
