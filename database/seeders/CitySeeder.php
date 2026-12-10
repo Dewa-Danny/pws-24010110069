@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\City;
+use App\Models\Province;
 
 class CitySeeder extends Seeder
 {
@@ -12,6 +13,27 @@ class CitySeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $province = Province::where('code', 'MALUT')->firstOrFail();
+
+        city::create([
+            'province_id' => $province->id,
+            'code' => '82.01',
+            'name' => 'Kabupaten Halmahera Barat'
+        ]);
+        city::create([
+            'province_id' => $province->id,
+            'code' => '82.02',
+            'name' => 'Kabupaten Halmahera Tengah'
+        ]);
+        city::create([
+            'province_id' => $province->id,
+            'code' => '82.03',
+            'name' => 'Kabupaten Halmahera Utara'
+        ]);
+        city::create([
+            'province_id' => $province->id,
+            'code' => '82.71',
+            'name' => 'Kota Ternate'
+        ]);
     }
 }
