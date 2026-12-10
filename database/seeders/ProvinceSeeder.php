@@ -14,13 +14,13 @@ class ProvinceSeeder extends Seeder
      */
     public function run(): void
     {
-        Province::create([
+        Province::updateOrCreate([
             'code' => 'NTB', 'name' => 'Nusa Tenggara Barat'
         ]);
-        Province::create([
+        Province::updateOrCreate([
             'code' => 'NTT', 'name' => 'Nusa Tenggara Timur'
         ]);
-        Province::create([
+        Province::updateOrCreate([
             'code' => 'MALUT', 'name' => 'Maluku Utara'
         ]);
         
