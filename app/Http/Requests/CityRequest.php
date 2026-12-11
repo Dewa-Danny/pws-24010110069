@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CityRequest extends FormRequest
@@ -28,7 +28,7 @@ class CityRequest extends FormRequest
             'province_id' => [
                 $wajib,
                 'integer',
-                Rule::exist('provinces', 'id')->whereNull('deleted_at'),
+                Rule::exists('provinces', 'id')->whereNull('deleted_at'),
             ],
             'code' => [
                 $wajib,
