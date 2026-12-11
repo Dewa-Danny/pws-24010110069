@@ -1,6 +1,6 @@
 # Web Service - Tugas 1 dan 2
 
-**Nama:** [I Dewa Gde Dannyswara]  
+**Nama:** I Dewa Gde Dannyswara  
 **NIM:** 24010110069  
 **Provinsi:** Maluku Utara
 
