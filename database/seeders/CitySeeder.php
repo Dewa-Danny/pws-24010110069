@@ -15,22 +15,22 @@ class CitySeeder extends Seeder
     {
         $province = Province::where('code', 'MALUT')->firstOrFail();
 
-        city::create([
+        city::updateOrCreate([
             'province_id' => $province->id,
             'code' => '82.01',
             'name' => 'Kabupaten Halmahera Barat'
         ]);
-        city::create([
+        city::updateOrCreate([
             'province_id' => $province->id,
             'code' => '82.02',
             'name' => 'Kabupaten Halmahera Tengah'
         ]);
-        city::create([
+        city::updateOrCreate([
             'province_id' => $province->id,
             'code' => '82.03',
             'name' => 'Kabupaten Halmahera Utara'
         ]);
-        city::create([
+        city::updateOrCreate([
             'province_id' => $province->id,
             'code' => '82.71',
             'name' => 'Kota Ternate'
