@@ -23,7 +23,7 @@ class CityController extends Controller
     public function byProvince(Province $province)
     {
         return CityResource::collection(
-            $province::cities()->orderBy('code')->paginate(10)
+            $province->cities()->orderBy('code')->paginate(10)
         );
     }
 
