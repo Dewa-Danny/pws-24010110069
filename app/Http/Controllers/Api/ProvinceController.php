@@ -27,6 +27,7 @@ class ProvinceController extends Controller
     public function store(ProvinceRequest $request)
     {
         $province = Province::create($request->validated());
+
         return new ProvinceResource($province);
     }
 
@@ -47,6 +48,7 @@ class ProvinceController extends Controller
     public function update(ProvinceRequest $request, Province $province)
     {
         $province->update($request->validated());
+
         return new ProvinceResource($province);
     }
 
@@ -56,7 +58,14 @@ class ProvinceController extends Controller
      */
     public function destroy(Province $province)
     {
+        abort_if(
+            $province->cities()->exists(),
+            409,
+            'Province still has cities.'
+        );
+
         $province->delete();
+
         return response()->noContent(); 
     }
 }
