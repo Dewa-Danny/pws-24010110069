@@ -16,14 +16,14 @@ class CityController extends Controller
     public function index()
     {
         return CityResource::collection(
-            City::ordeBy('code')->paginate(10)
+            City::orderBy('code')->paginate(10)
         );
     }
 
     public function byProvince(Province $province)
     {
         return CityResource::collection(
-            $province::cities()->ordeBy('code')->paginate(10)
+            $province::cities()->orderBy('code')->paginate(10)
         );
     }
 
