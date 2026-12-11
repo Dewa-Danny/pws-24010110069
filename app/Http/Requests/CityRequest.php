@@ -36,7 +36,7 @@ class CityRequest extends FormRequest
                 'max:10',
                 Rule::unique('cities')->ignore($this->route('city')),
             ],
-            'name' => [$wajib, 'string', 'max:10'],
+            'name' => [$wajib, 'string', 'max:100'],
         ];
     }
 }
