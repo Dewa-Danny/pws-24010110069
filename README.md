@@ -1,8 +1,8 @@
-# Web Service - Tugas 1 dan 2
-
 **Nama:** I Dewa Gde Dannyswara  
 **NIM:** 24010110069  
 **Provinsi:** Maluku Utara
+
+# Web Service - Tugas 1 dan 2
 
 ## Perhitungan Provinsi
 
@@ -48,4 +48,40 @@
 php artisan migrate
 php artisan db:seed
 php artisan serve
+```
+
+# Web Service - Tugas 3
+
+| Endpoint | Tanpa token | user | operator | admin |
+|---|---|---|---|---|
+| GET semua endpoint provinces, cities, districts | 401 | 200 | 200 | 200 |
+| POST, PUT, PATCH, DELETE /api/provinces | 401 | 403 | 403 | ✓ |
+| POST, PUT, PATCH, DELETE /api/cities dan /api/districts | 401 | 403 | ✓ | ✓ |
+| POST /api/cities/{id}/restore dan /api/districts/{id}/restore | 401 | 403 | 403 | ✓ |
+
+## Restore berhasil (200)
+
+`POST /api/cities/6/restore` (admin)
+
+```json
+{
+    "data": {
+        "id": 6,
+        "province_id": 1,
+        "code": "99.99",
+        "name": "KOTA PENGUJIAN",
+        "created_at": "2026-12-24T15:06:05.000000Z",
+        "updated_at": "2026-12-24T15:48:34.000000Z"
+    }
+}
+```
+
+## Restore ditolak (409)
+
+`POST /api/cities/7/restore` (admin)
+
+```json
+{
+    "message": "Province is deleted."
+}
 ```
