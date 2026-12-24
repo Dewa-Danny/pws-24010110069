@@ -66,4 +66,24 @@ class DistrictController extends Controller
 
         return response()->noContent();
     }
+
+    /**
+     * Pulihkan district yang sudah dihapus (khusus admin).
+     */
+    public function restore(int $id)
+    {
+        // Hanya mencari di data yang terhapus, selain itu 404
+        $district = District::onlyTrashed()->findOrFail($id);
+
+        // Kota induknya harus masih aktif
+        abort_if(
+            City::whereKey($district->city_id)->doesntExist(),
+            409,
+            'City is deleted.'
+        );
+
+        $district->restore();
+
+        return new DistrictResource($district);
+    }
 }
