@@ -30,8 +30,34 @@ Route::middleware('auth:api')->group(function () {
         ->middleware('can:manage-provinces');
 });
 
-Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
-Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
+// City dan District: wajib login
+Route::middleware('auth:api')->group(function () {
+    // Semua user yang login boleh membaca
+    Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
+    Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
 
-Route::apiResource('cities', CityController::class);
-Route::apiResource('districts', DistrictController::class);
+    Route::apiResource('cities', CityController::class)
+        ->only(['index', 'show']);
+    Route::apiResource('districts', DistrictController::class)
+        ->only(['index', 'show']);
+
+    // Admin dan operator boleh menulis
+    Route::middleware('can:manage-regions')->group(function () {
+        Route::apiResource('cities', CityController::class)
+            ->except(['index', 'show']);
+        Route::apiResource('districts', DistrictController::class)
+            ->except(['index', 'show']);
+    });
+
+    // Hanya admin yang boleh memulihkan data
+    Route::middleware('can:restore-regions')->group(function () {
+        Route::post('cities/{id}/restore', [CityController::class, 'restore']);
+        Route::post('districts/{id}/restore', [DistrictController::class, 'restore']);
+    });
+});
+
+// Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
+// Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
+
+// Route::apiResource('cities', CityController::class);
+// Route::apiResource('districts', DistrictController::class);
